@@ -1,0 +1,121 @@
+/* Registration page layout */
+
+.register-page {
+  min-height: 100vh;
+}
+
+
+/* Registration form container */
+
+.register-form-container {
+  width: 100%;
+  max-width: 460px;
+}
+
+.register-form-container .login-heading {
+  margin-bottom: 28px;
+}
+
+.register-form-container .login-heading h2 {
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+
+/* Registration form spacing */
+
+.register-form {
+  gap: 18px;
+}
+
+.register-form .login-field {
+  gap: 8px;
+}
+
+.register-form .login-input-wrapper {
+  min-height: 50px;
+}
+
+
+/* Password requirements */
+
+.register-password-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64748b;
+  padding-left: 2px;
+}
+
+
+/* Registration submit button */
+
+.register-form .login-submit-button {
+  margin-top: 8px;
+  min-height: 52px;
+}
+
+
+/* Login navigation */
+
+.register-form-container .login-signup-link {
+  margin-top: 24px;
+}
+
+
+/* Error message */
+
+.register-form-container .login-error {
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+
+/* Tablet responsiveness */
+
+@media (max-width: 1024px) {
+  .register-form-container {
+    max-width: 420px;
+  }
+
+  .register-form-container .login-heading h2 {
+    font-size: 30px;
+  }
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .register-page {
+    grid-template-columns: 1fr;
+  }
+
+  .register-page .login-form-panel {
+    padding: 32px 24px 40px;
+  }
+
+  .register-form-container {
+    max-width: 460px;
+  }
+
+  .register-form-container .login-heading h2 {
+    font-size: 28px;
+  }
+
+  .register-form {
+    gap: 16px;
+  }
+}
+
+
+/* Small mobile devices */
+
+@media (max-width: 375px) {
+  .register-page .login-form-panel {
+    padding: 28px 18px;
+  }
+
+  .register-form-container .login-heading h2 {
+    font-size: 26px;
+  }
+}

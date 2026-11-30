@@ -1,7 +1,8 @@
-
+from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 
 from app.models.document import Document, DocumentChunk
+from app.schemas.document import DocumentResponse
 
 
 def split_text(
@@ -80,3 +81,68 @@ def save_document(
     except Exception:
         db.rollback()
         raise
+
+
+def list_documents(
+    db: Session,
+    organization_id: int,
+) -> list[DocumentResponse]:
+    """
+    Retrieve documents belonging only to
+    the authenticated user's organization.
+    """
+
+    if organization_id <= 0:
+        raise ValueError("Invalid organization ID")
+
+    statement = (
+        select(
+            Document.id,
+            Document.filename,
+            Document.content_type,
+            Document.uploaded_at,
+            func.count(DocumentChunk.id).label(
+                "chunks_created"
+            ),
+            func.count(DocumentChunk.embedding).label(
+                "embeddings_created"
+            ),
+        )
+        .outerjoin(
+            DocumentChunk,
+            DocumentChunk.document_id == Document.id,
+        )
+        .where(
+            Document.organization_id == organization_id
+        )
+        .group_by(
+            Document.id,
+            Document.filename,
+            Document.content_type,
+            Document.uploaded_at,
+        )
+        .order_by(
+            Document.uploaded_at.desc(),
+            Document.id.desc(),
+        )
+    )
+
+    rows = db.execute(statement).all()
+
+    return [
+        DocumentResponse(
+            document_id=row.id,
+            filename=row.filename,
+            content_type=row.content_type,
+            uploaded_at=row.uploaded_at,
+            chunks_created=row.chunks_created,
+            embeddings_created=row.embeddings_created,
+            status=(
+                "ready"
+                if row.chunks_created > 0
+                and row.chunks_created == row.embeddings_created
+                else "pending"
+            ),
+        )
+        for row in rows
+    ]

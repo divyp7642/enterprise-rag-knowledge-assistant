@@ -1,0 +1,22 @@
+/* Registration success notification */
+
+.login-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 24px;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+
+  background: #f0fdf4;
+  color: #15803d;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.login-success svg {
+  flex-shrink: 0;
+}

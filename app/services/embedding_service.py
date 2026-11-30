@@ -1,4 +1,3 @@
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -48,13 +47,15 @@ def embed_document_chunks(
     if not chunks:
         return 0
 
-    service = EmbeddingService()
-
-    embeddings = service.generate_embeddings(
-        [chunk.content for chunk in chunks]
-    )
+    chunk_count = len(chunks)
 
     try:
+        service = EmbeddingService()
+
+        embeddings = service.generate_embeddings(
+            [chunk.content for chunk in chunks]
+        )
+
         for chunk, embedding in zip(
             chunks,
             embeddings,
@@ -68,12 +69,10 @@ def embed_document_chunks(
         db.rollback()
         raise
 
-    # Invalidate only the document owner's
-    # cached answers after a successful commit.
     cache_service = CacheService()
 
     cache_service.invalidate_rag_cache(
         organization_id=organization_id
     )
 
-    return len(chunks)
+    return chunk_count

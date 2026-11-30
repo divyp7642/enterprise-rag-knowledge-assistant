@@ -1,0 +1,194 @@
+/* Loading and empty states */
+
+.documents-loading,
+.documents-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 240px;
+  padding: 40px 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+.documents-loading svg,
+.documents-empty svg {
+  color: #2563eb;
+}
+
+.documents-empty h3 {
+  color: #334155;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.documents-empty p,
+.documents-loading p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* Error message */
+
+.documents-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.documents-error svg {
+  flex-shrink: 0;
+}
+
+
+/* Document card header */
+
+.documents-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.documents-card-header h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+
+/* Documents table */
+
+.documents-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.documents-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.documents-table thead {
+  background: #f8fafc;
+}
+
+.documents-table th {
+  padding: 16px 20px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.documents-table td {
+  padding: 20px;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.documents-table tbody tr {
+  transition: background 0.2s;
+}
+
+.documents-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+
+/* Document filename */
+
+.document-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+}
+
+.document-name svg {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.document-name span {
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+
+/* Document status */
+
+.document-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.document-status.ready {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.document-status.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+
+/* Document actions */
+
+.document-no-action {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .documents-table th,
+  .documents-table td {
+    padding: 14px;
+  }
+
+  .documents-loading,
+  .documents-empty {
+    min-height: 200px;
+    padding: 28px 16px;
+  }
+
+  .documents-card-header {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .documents-card-header h2 {
+    font-size: 17px;
+  }
+}
