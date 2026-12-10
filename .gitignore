@@ -37,3 +37,5 @@ Thumbs.db
 *.tmp
 *.bak
 *_backup.py
+
+!/docker/postgres/init.sql
